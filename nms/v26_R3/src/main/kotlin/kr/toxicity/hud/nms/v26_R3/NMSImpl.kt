@@ -44,8 +44,10 @@ import org.bukkit.Bukkit
 import org.bukkit.GameMode
 import org.bukkit.Location
 import org.bukkit.WorldBorder
+import org.bukkit.attribute.Attribute
 import org.bukkit.command.ConsoleCommandSender
 import org.bukkit.craftbukkit.CraftServer
+import org.bukkit.craftbukkit.attribute.CraftAttribute
 import org.bukkit.craftbukkit.entity.CraftEntity
 import org.bukkit.craftbukkit.entity.CraftLivingEntity
 import org.bukkit.craftbukkit.entity.CraftPlayer
@@ -53,6 +55,7 @@ import org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer
 import org.bukkit.craftbukkit.util.CraftChatMessage
 import org.bukkit.entity.Entity
 import org.bukkit.entity.Item
+import org.bukkit.entity.LivingEntity
 import org.bukkit.entity.Player
 import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.inventory.*
@@ -134,6 +137,12 @@ class NMSImpl : NMS {
 
     // Paper runs the COMMANDS lifecycle event again on every reload.
     override fun handleReloadCommand(module: CommandModule<BetterCommandSource>) {}
+
+    // CraftLivingEntity#getAttribute throws outside the main thread since 26.4.
+    override fun getAttributeValue(entity: LivingEntity, attribute: Attribute): Double {
+        val handle = (entity as CraftLivingEntity).unsafeHandle as net.minecraft.world.entity.LivingEntity
+        return handle.getAttribute(CraftAttribute.bukkitToMinecraftHolder(attribute))?.value ?: 0.0
+    }
 
     override fun getFoliaAdaptedEntity(entity: Entity): Entity {
         return when (entity) {

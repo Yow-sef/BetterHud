@@ -9,7 +9,7 @@ import org.bukkit.inventory.ItemStack
 
 val Player.armor
     get(): Double {
-        var attribute = getAttribute(Attribute.ARMOR)?.value ?: 0.0
+        var attribute = attributeValue(Attribute.ARMOR)
         val inventory = inventory
         fun add(itemStack: ItemStack?) {
             itemStack?.itemMeta?.attributeModifiers?.get(Attribute.ARMOR)?.sumOf { v ->

@@ -10,7 +10,9 @@ import org.bukkit.metadata.FixedMetadataValue
 import org.bukkit.plugin.Plugin
 
 val LivingEntity.maximumHealth
-    get() = getAttribute(Attribute.MAX_HEALTH)!!.value
+    get() = attributeValue(Attribute.MAX_HEALTH)
+
+fun LivingEntity.attributeValue(attribute: Attribute) = (VOLATILE_CODE as NMS).getAttributeValue(this, attribute)
 
 const val ENTITY_ADAPTER_KEY = "betterhud_entity_adapter"
 
