@@ -34,7 +34,11 @@ public enum NMSVersion {
     /**
      * 26.2-26.3
      */
-    V26_R2(97)
+    V26_R2(97),
+    /**
+     * 26.4
+     */
+    V26_R3(104)
     ;
     /**
      * That client version's resource pack mcmeta version.
